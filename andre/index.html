@@ -816,6 +816,40 @@ body .main > #dayView {
 #editalView .back:hover {background:#1a2025;}
 
 </style>
+
+<style id="v17-internal-graphite-final">
+/* V17 — superfície uniforme, inclusive simulado geral e pré-prova.
+   Não se aplica ao calendário, painel inicial, menu ou indicadores. */
+body .main > section:is(#dayView,#editalView,#planningView,#adjustView,#essayView) {
+  background:#383838 !important; color:#eeeeee !important;
+  --muted:#c0c0c0; --line:#636363; --darkline:#898989;
+  border:1px solid #898989 !important;
+}
+body .main > section:is(#dayView,#editalView,#planningView,#adjustView,#essayView) > :is(.content,.edital-content,.planning-content,.panelhead,.edital-top) {
+  background:transparent !important; color:#eeeeee !important;
+}
+body .main > section:is(#dayView,#editalView,#planningView,#adjustView,#essayView) :is(.block,.daily-study-content,.plan-section,.plan-kpi,.subject-contest,.subject-contest-grid,.quizsummary,.scorebox) {
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+body .main > section:is(#dayView,#editalView,#planningView,#adjustView,#essayView) :is(.panelhead h2,.edital-top h2,.detailhead h2,.block h3,.plan-section h3,.subject-contest h3,.field label,.quizsummary strong,.scorebox b,.plan-kpi strong) {
+  color:#f4f4f4 !important;
+}
+#dayView :is(#planTopicPdfPreview,#generalTopicPdfPreview) {
+  background:transparent !important; border:0 !important; box-shadow:none !important; padding:0; color:#eeeeee;
+}
+#dayView :is(#planTopicPdfPreview,#generalTopicPdfPreview) .materia-secao {color:#000;}
+#dayView :is(#planTopicPdfPreview,#generalTopicPdfPreview) .simulado-diario-box {
+  background:#fff !important; color:#000 !important; border:0; box-shadow:none;
+}
+#dayView :is(#planTopicPdfPreview,#generalTopicPdfPreview) a,
+#editalView #editalEditor .pdf-content-preview a,
+#essayView #essayNotesPdfPreview a {color:#ff0000 !important;font-weight:750;}
+#editalView #editalEditor .pdf-content-preview {border:0 !important;box-shadow:none !important;}
+/* O texto de cada matéria permanece sobre a sua cor clara original.
+   Redação tem superfície de leitura branca, como aprovado. */
+body #essayView :is(#essayNotes,#essayNotesPdfPreview) {background:#fff !important;color:#000 !important;color-scheme:light;}
+#essayView #essayNotesPdfPreview {border:0 !important;box-shadow:none !important;}
+</style>
 </head>
 <body data-active-profile="andre">
 <div aria-label="Banner motivacional do projeto" class="site-hero">
