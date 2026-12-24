@@ -849,6 +849,26 @@ body .main > section:is(#dayView,#editalView,#planningView,#adjustView,#essayVie
    Redação tem superfície de leitura branca, como aprovado. */
 body #essayView :is(#essayNotes,#essayNotesPdfPreview) {background:#fff !important;color:#000 !important;color-scheme:light;}
 #essayView #essayNotesPdfPreview {border:0 !important;box-shadow:none !important;}
+
+/* V18 — acabamento do menu e apresentação compacta da conexão. */
+#operationalRail {
+  padding-bottom:100px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 100px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 100px),transparent 100%);
+}
+#operationalRail .right .exam-panel .right-title {text-align:center;}
+#operationalRail .mobile-subject-toggle {position:relative;justify-content:center;text-align:center;padding-left:30px;padding-right:30px;}
+#operationalRail .mobile-subject-toggle .mobile-chevron {position:absolute;right:14px;}
+@media(max-width:850px){
+  #operationalRail {padding-bottom:48px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 48px),transparent 100%);}
+}
+#dashboardSide .local-panel {justify-content:center;}
+#dashboardSide .local-panel > strong,
+#dashboardSide .local-panel #cloudAccount,
+#dashboardSide .local-panel #cloudStatus:not(.problem),
+#dashboardSide .local-panel #sharedStatus:not(.problem) {display:none!important;}
+#dashboardSide .local-panel :is(#cloudStatus,#sharedStatus).problem {flex:1 1 100%;text-align:center;}
+#dashboardSide .local-panel #cloudDiagnostic:not([hidden]) {text-align:center;}
 </style>
 </head>
 <body data-active-profile="andre">
@@ -945,7 +965,7 @@ body #essayView :is(#essayNotes,#essayNotesPdfPreview) {background:#fff !importa
 </section>
 
 <section class="surface hidden" id="planningView">
-<div class="panelhead"><h2>PLANEJAMENTO</h2><small>TRT4 31/01/2027 • GCM SAPUCAIA 28/02/2027</small></div>
+<div class="panelhead"><h2>PLANEJAMENTO</h2></div>
 <div class="planning-content" id="planningContent"></div>
 </section>
 
@@ -988,7 +1008,7 @@ body #essayView :is(#essayNotes,#essayNotesPdfPreview) {background:#fff !importa
 <div aria-hidden="true" class="headnumber hidden"><span>TEMPO REDAÇÃO</span><strong id="sumEssays">0h</strong></div>
 </div>
 </div>
-</header><section aria-label="Atividade programada" class="surface" id="missionPreview"><div class="mission-head"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><strong>PRÓXIMA MISSÃO</strong></div><div class="mission-body"><div class="mission-kicker" id="missionKicker"></div><h2 class="mission-title" id="missionDate"></h2><p class="mission-sub" id="missionSub"></p><div class="mission-rows" id="missionRows"></div><button class="mission-open" id="missionOpen" type="button">ABRIR ATIVIDADE <span aria-hidden="true">›</span></button></div></section><div class="local-panel"><strong>CONEXÃO SEGURA</strong><small id="cloudStatus" role="status">CONECTANDO...</small><small id="cloudAccount"></small><small id="cloudDiagnostic" hidden role="status"></small><button id="cloudLogin" type="button" disabled>ENTRAR COM GOOGLE</button><button id="cloudLogout" type="button" hidden>SAIR</button><small id="sharedStatus" role="status">AGUARDANDO LOGIN</small><button id="sharedRetry" type="button" hidden title="Reconectar conteúdos" aria-label="Reconectar conteúdos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6.7M20 4v7h-7"/></svg></button><div class="initial-migration" hidden inert><button id="localLoad" type="button">MIGRAR BACKUP</button><input accept="application/json,.json" id="localBackup" type="file"/><span id="localImportStatus" role="status">Importação inicial, sem sobrescrever dados.</span></div></div></div></main>
+</header><section aria-label="Atividade programada" class="surface" id="missionPreview"><div class="mission-head"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><strong>PRÓXIMA MISSÃO</strong></div><div class="mission-body"><div class="mission-kicker" id="missionKicker"></div><h2 class="mission-title" id="missionDate"></h2><p class="mission-sub" id="missionSub"></p><div class="mission-rows" id="missionRows"></div><button class="mission-open" id="missionOpen" type="button">ABRIR ATIVIDADE <span aria-hidden="true">›</span></button></div></section><div class="local-panel"><strong>CONEXÃO SEGURA</strong><small id="cloudStatus" role="status">CONECTANDO...</small><small id="cloudAccount"></small><small id="cloudDiagnostic" hidden role="status"></small><button id="cloudLogin" type="button" disabled>LOGIN</button><button id="cloudLogout" type="button" hidden>SAIR</button><small id="sharedStatus" role="status">AGUARDANDO LOGIN</small><button id="sharedRetry" type="button" hidden title="Reconectar conteúdos" aria-label="Reconectar conteúdos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6.7M20 4v7h-7"/></svg></button><div class="initial-migration" hidden inert><button id="localLoad" type="button">MIGRAR BACKUP</button><input accept="application/json,.json" id="localBackup" type="file"/><span id="localImportStatus" role="status">Importação inicial, sem sobrescrever dados.</span></div></div></div></main>
 
 </div>
 
