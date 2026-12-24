@@ -588,6 +588,20 @@ body:not(.calendar-mode) #dashboardSide .local-panel{display:none}
 }
 body.calendar-mode #dashboardSide{grid-template-columns:minmax(0,1fr)}
 body.calendar-mode #dashboardSide>.statsbar,body.calendar-mode #dashboardSide>#missionPreview,body.calendar-mode #dashboardSide>.local-panel{grid-column:1;grid-row:auto}
+
+/* V13 — refinamento do painel e unificação do menu de ajustes. */
+#calendarView .panelhead,#missionPreview .mission-head{background:#e8bd36;color:#17130a;border-bottom-color:#e8bd36}
+#calendarView .panelhead h2,#missionPreview .mission-head strong,#calendarView .panelhead .nav-svg,#missionPreview .mission-head .nav-svg{color:#17130a}
+#missionPreview #missionOpen{background:#49ad70;border-color:#49ad70;color:#081e10;width:fit-content;max-width:100%;min-width:150px;min-height:34px;padding:8px 15px;margin:0 auto;justify-content:center;gap:10px}
+#missionPreview #missionOpen:disabled{opacity:.5;cursor:default}
+#missionPreview .mission-kicker:empty,#missionPreview .mission-sub:empty{display:none}
+#dashboardSide .local-panel #sharedRetry{padding:0;width:32px;min-width:32px;min-height:32px;align-items:center;justify-content:center;display:inline-flex}
+#sharedRetry svg{width:17px;height:17px;display:block}
+#dashboardSide .statsbar .headnumber:not(.hidden),body.calendar-mode #dashboardSide .statsbar .headnumber:not(.hidden){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;text-align:center}
+#adjustView .archive-details{margin-top:14px;min-width:0}
+#adjustView .archive-details summary{font-size:13px;font-weight:750;cursor:pointer;padding:5px 0}
+#adjustView .archive-details .tablewrap{max-width:100%;overflow-x:auto}
+@media(max-width:850px){#dashboardSide .local-panel #sharedRetry{width:36px;min-width:36px;min-height:36px}}
 </style></head>
 <body data-active-profile="jessica">
 <div aria-label="Banner motivacional do projeto" class="site-hero">
@@ -681,24 +695,12 @@ body.calendar-mode #dashboardSide>.statsbar,body.calendar-mode #dashboardSide>#m
 </div>
 </div>
 </section>
-<section class="surface hidden" id="historyView">
-<div class="panelhead"><h2>REGISTROS</h2></div>
-<div class="content"><div class="actions"><button class="btn" id="resetRecordsBtn" type="button">ZERAR REGISTROS</button></div><p class="plan-note">Zera somente os registros pessoais (horas, conclusões, questões, acertos, ajustes e pendências). Os textos planejados e links serão preservados. Exporta backup antes de zerar. Requer login e sincronização.</p><div class="feedback" id="resetRecordsFeedback" role="status"></div></div>
-<div class="tablewrap"><table class="history"><thead><tr><th>DATA</th><th>ATIVIDADE</th><th>ESTUDO</th><th>QUESTÕES</th><th>ACERTOS</th></tr></thead><tbody id="historyBody"></tbody></table></div>
-</section>
+
 <section class="surface hidden" id="planningView">
 <div class="panelhead"><h2>PLANEJAMENTO</h2><small>TRT4 31/01/2027 • GCM SAPUCAIA 28/02/2027</small></div>
 <div class="planning-content" id="planningContent"></div>
 </section>
-<section class="surface hidden" id="backupView"><div class="panelhead"><h2>SALVAR</h2></div><div class="content"><p class="plan-note">Para a primeira migração, use MIGRAR BACKUP no menu lateral. A importação abaixo é somente de registros pessoais e pode substituir datas existentes.</p>
-<div class="block"><h3>ARQUIVOS DE REGISTRO</h3>
-<div class="exportrow"><button class="btn green" id="exportJson" type="button">BAIXAR BACKUP JSON</button><button class="btn" id="exportCsv" type="button">BAIXAR REGISTROS CSV</button></div>
-<div class="divider"></div>
-<div class="field"><label for="importFile">IMPORTAR BACKUP JSON</label><input accept="application/json,.json" id="importFile" type="file"/></div>
-<div class="actions"><button class="btn" id="importBtn" type="button">IMPORTAR</button></div>
-<div class="feedback" id="backupFeedback" role="status"></div>
-</div>
-</div></section>
+
 <section class="surface hidden" id="adjustView">
 <div class="panelhead"><h2>AJUSTES</h2></div>
 <div class="content">
@@ -714,19 +716,31 @@ body.calendar-mode #dashboardSide>.statsbar,body.calendar-mode #dashboardSide>#m
 <div class="feedback" id="adjustFeedback" role="status"></div>
 </div>
 <div class="block"><h3>AJUSTES REALIZADOS</h3><div id="adjustHistory"></div></div>
+<p class="plan-note">A importação abaixo é somente de registros pessoais e pode substituir datas existentes.</p>
+<div class="block"><h3>ARQUIVOS DE REGISTRO</h3>
+<div class="exportrow"><button class="btn green" id="exportJson" type="button">BAIXAR BACKUP JSON</button><button class="btn" id="exportCsv" type="button">BAIXAR REGISTROS CSV</button></div>
+<div class="divider"></div>
+<div class="field"><label for="importFile">IMPORTAR BACKUP JSON</label><input accept="application/json,.json" id="importFile" type="file"/></div>
+<div class="actions"><button class="btn" id="importBtn" type="button">IMPORTAR</button></div>
+<div class="feedback" id="backupFeedback" role="status"></div>
+</div>
+
+<details class="block archive-details"><summary>HISTÓRICO DE ESTUDOS</summary><div class="content"><div class="actions"><button class="btn" id="resetRecordsBtn" type="button">ZERAR REGISTROS</button></div><p class="plan-note">Zera somente os registros pessoais (horas, conclusões, questões, acertos, ajustes e pendências). Os textos planejados e links serão preservados. Exporta backup antes de zerar. Requer login e sincronização.</p><div class="feedback" id="resetRecordsFeedback" role="status"></div></div>
+<div class="tablewrap"><table class="history"><thead><tr><th>DATA</th><th>ATIVIDADE</th><th>ESTUDO</th><th>QUESTÕES</th><th>ACERTOS</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+</details>
 </div>
 </section>
 <div id="dashboardSide"><header aria-label="Indicadores individuais de estudo" class="top statsbar" hidden="">
 <div class="topin">
 <div aria-label="Questões resolvidas por matéria" class="headsubject" id="subjectTotals"></div>
 <div aria-label="Totais registrados" class="headnumbers">
-<div class="headnumber"><span aria-hidden="true" class="stat-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span>HORAS DE ESTUDO</span><strong id="sumHours">0h</strong></div>
-<div class="headnumber"><span aria-hidden="true" class="stat-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6m-6 4h6m-6 4h3"></path></svg></span><span>TOTAL DE QUESTÕES</span><strong id="sumQuestions">0</strong></div>
-<div class="headnumber"><span aria-hidden="true" class="stat-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg></span><span>ACERTOS</span><strong id="sumCorrect">0</strong></div>
+<div class="headnumber"><span>HORAS DE ESTUDO</span><strong id="sumHours">0h</strong></div>
+<div class="headnumber"><span>TOTAL DE QUESTÕES</span><strong id="sumQuestions">0</strong></div>
+<div class="headnumber"><span>ACERTOS</span><strong id="sumCorrect">0</strong></div>
 <div aria-hidden="true" class="headnumber hidden"><span>TEMPO REDAÇÃO</span><strong id="sumEssays">0h</strong></div>
 </div>
 </div>
-</header><section aria-label="Atividade programada" class="surface" id="missionPreview"><div class="mission-head"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><strong>PRÓXIMA MISSÃO</strong></div><div class="mission-body"><div class="mission-kicker" id="missionKicker">ATIVIDADE PROGRAMADA</div><h2 class="mission-title" id="missionDate"></h2><p class="mission-sub" id="missionSub"></p><div class="mission-track"><span id="missionProgress" style="width:0%"></span></div><div class="mission-count"><span>EVOLUÇÃO DO CICLO</span><span id="missionCount"></span></div><div class="mission-rows" id="missionRows"></div><button class="mission-open" id="missionOpen" type="button">ABRIR ATIVIDADE <span aria-hidden="true">›</span></button><div class="mission-dates"><div>TRT4 · FCC<strong>31/01/2027</strong></div><div>GCM SAPUCAIA · INQC<strong>28/02/2027</strong></div></div></div></section><div class="local-panel"><strong>CONEXÃO SEGURA</strong><small id="cloudStatus" role="status">CONECTANDO...</small><small id="cloudAccount"></small><small id="cloudDiagnostic" hidden role="status"></small><button id="cloudLogin" type="button" disabled>ENTRAR COM GOOGLE</button><button id="cloudLogout" type="button" hidden>SAIR</button><small id="sharedStatus" role="status">AGUARDANDO LOGIN</small><button id="sharedRetry" type="button" hidden>RECONECTAR CONTEÚDOS</button><div class="initial-migration" hidden inert><button id="localLoad" type="button">MIGRAR BACKUP</button><input accept="application/json,.json" id="localBackup" type="file"/><span id="localImportStatus" role="status">Importação inicial, sem sobrescrever dados.</span></div></div></div></main>
+</header><section aria-label="Atividade programada" class="surface" id="missionPreview"><div class="mission-head"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><strong>PRÓXIMA MISSÃO</strong></div><div class="mission-body"><div class="mission-kicker" id="missionKicker"></div><h2 class="mission-title" id="missionDate"></h2><p class="mission-sub" id="missionSub"></p><div class="mission-rows" id="missionRows"></div><button class="mission-open" id="missionOpen" type="button">ABRIR ATIVIDADE <span aria-hidden="true">›</span></button></div></section><div class="local-panel"><strong>CONEXÃO SEGURA</strong><small id="cloudStatus" role="status">CONECTANDO...</small><small id="cloudAccount"></small><small id="cloudDiagnostic" hidden role="status"></small><button id="cloudLogin" type="button" disabled>ENTRAR COM GOOGLE</button><button id="cloudLogout" type="button" hidden>SAIR</button><small id="sharedStatus" role="status">AGUARDANDO LOGIN</small><button id="sharedRetry" type="button" hidden title="Reconectar conteúdos" aria-label="Reconectar conteúdos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6.7M20 4v7h-7"/></svg></button><div class="initial-migration" hidden inert><button id="localLoad" type="button">MIGRAR BACKUP</button><input accept="application/json,.json" id="localBackup" type="file"/><span id="localImportStatus" role="status">Importação inicial, sem sobrescrever dados.</span></div></div></div></main>
 
 </div>
 
@@ -744,11 +758,11 @@ body.calendar-mode #dashboardSide>.statsbar,body.calendar-mode #dashboardSide>#m
 <div class="mobile-extras" id="mobileExtras">
 <div class="navrule"></div>
 <div class="nav-title">HISTÓRICO</div>
-<button class="menu-item" data-view="history" type="button"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6 2.4L3 8m0-5v5h5m4-2v6l4 2"></path></svg></span>REGISTROS</button>
+
 <button class="menu-item" data-view="planning" type="button"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6m4 6V4"></path></svg></span>PLANEJAMENTO</button>
 <div class="navrule"></div>
 <div class="nav-title">ARQUIVOS</div>
-<button class="menu-item" data-view="backup" type="button"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg></span>SALVAR</button>
+
 <button class="menu-item" data-view="adjust" type="button"><span aria-hidden="true" class="nav-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"></path></svg></span>AJUSTES</button>
 </div>
 </nav>
@@ -827,7 +841,7 @@ const canEditShared=()=>own()&&admin&&groupReady;
 // Conteúdo compartilhado em memória, separado dos registros privados.
 let sharedTexts={};
 const sharedValue=(key,fallback='')=>canView()?(sharedTexts[key]??''):'';
- let state=load(),view='calendar',month='2026-12',selected=null;
+ let state=load(),view='calendar',month='2027-01',selected=null;
 function getDay(d){return own()?(state.days[d] ||= {topic:'',studied:false,quizzes:[]}):{topic:'',studied:false,quizzes:[]}}
 const hasPending=day=>!!String(day?.pendingNotes||'').trim()&&day.pendingResolved!==true;
 function refreshPendingStatus(){
@@ -922,7 +936,7 @@ function renderTop(){
   header.dataset.profile=activeProfile;
  $('sumHours').textContent=m?formatStudyMinutes(m.minutes):'—';$('sumQuestions').textContent=m?fmt(m.q):'—';$('sumCorrect').textContent=m?fmt(m.c):'—';$('sumEssays').textContent=formatStudyMinutes(personal?essayMinutes(state):0);
  $('subjectTotals').innerHTML=subjects.map(s=>`<div class="mini-subject">${s.id==='mrl'?'<b class="home-rlm-label">MATEMÁTICA E RACIOCÍNIO LÓGICO</b><b class="other-rlm-label">RLM</b>':s.short} <span>${m?fmt(m[s.id]):'—'}</span></div>`).join('')+(m?.legacy?`<div class="mini-subject">SEM DIVISÃO <span>${fmt(m.legacy)}</span></div>`:'');
- if(personal&&view==='adjust')renderAdjustments();
+ if(personal&&view==='adjust'){renderAdjustments();renderHistory();}
  if((personal||visiting)&&view==='planning')renderPlanning();
 }
 
@@ -947,10 +961,10 @@ let selectedEdital=null;
 }
 
 function paintMenu(){document.querySelectorAll('.menu-item').forEach(b=>{const on=b.dataset.profile?b.dataset.profile===activeProfile:b.dataset.month?(['calendar','day'].includes(view)&&b.dataset.month===month):b.dataset.view===view;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})}
-function show(v){if(v==='essay'||(['history','backup','adjust'].includes(v)&&!own())||(!canView()&&v!=='calendar'))v='calendar';view=v;if(v!=='edital')document.querySelectorAll('.subject-link.active').forEach(b=>b.classList.remove('active'));['calendar','day','history','planning','backup','essay','adjust','edital'].forEach(x=>$(x+'View').classList.toggle('hidden',v!==x));paintMenu();if(v==='calendar')renderMonth();if(v==='history')renderHistory();if(v==='essay')renderEssays();renderTop()}
+function show(v){if(v==='history'||v==='backup')v='adjust';if(v==='essay'||(v==='adjust'&&!own())||(!canView()&&v!=='calendar'))v='calendar';view=v;if(v!=='edital')document.querySelectorAll('.subject-link.active').forEach(b=>b.classList.remove('active'));['calendar','day','planning','essay','adjust','edital'].forEach(x=>$(x+'View').classList.toggle('hidden',v!==x));paintMenu();if(v==='calendar')renderMonth();if(v==='essay')renderEssays();renderTop()}
 const MONTHS={'2026-12':'DEZEMBRO 2026','2027-01':'JANEIRO 2027','2027-02':'FEVEREIRO 2027'};
 function openMonth(m){if(!MONTHS[m])return;month=m;selected=null;show('calendar')}
- function renderMonth(){const [y,m]=month.split('-').map(Number),last=new Date(y,m,0).getDate(),start=month==='2026-12'?23:1,first=new Date(y,m-1,start).getDay();
+ function renderMonth(){const [y,m]=month.split('-').map(Number),last=new Date(y,m,0).getDate(),start=month==='2026-12'?23:month==='2027-01'?3:1,first=new Date(y,m-1,start).getDay();
  const cols=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(w=>`<div class="weekday">${w}</div>`);for(let i=0;i<first;i++)cols.push('<div class="day empty"></div>');
  for(let n=start;n<=last;n++){const d=`${y}-${String(m).padStart(2,'0')}-${String(n).padStart(2,'0')}`,t=dayType(d),rec=own()?state.days[d]:null,done=['study','reserve'].includes(t)?!!rec?.studied&&!!rec?.quizzes?.length:!!rec?.quizzes?.length,partial=['study','reserve'].includes(t)&&rec?.studied&&!rec?.quizzes?.length,label=PROVISIONAL.has(d)?'A DEFINIR':d==='2027-01-31'?'PROVA · APROVAÇÃO':t==='final'&&d.startsWith('2027-01')?'PRÉ-PROVA · SIMULADO':({study:'ESTUDO',reserve:'RESERVA ESTRATÉGICA',general:'SIMULADO GERAL',final:'RETA FINAL',exam:'PROVA',rest:'DESCANSO',unplanned:''}[t]);cols.push(`<button type="button" data-day="${d}" class="day ${t} ${isScheduled(d)&&done?'done':''} ${partial?'partial':''} ${selected===d&&t==='study'?'selected':''} ${studySectionFor(d)&&hasPending(rec)?'pending':''}" ${!isScheduled(d)||!canView()?'disabled':''} aria-label="${datePt(d)} ${label||'sem atividade'}${studySectionFor(d)&&hasPending(rec)?' — pendência em aberto':''}"><span>${n}</span>${label?`<small>${label}</small>`:''}${studySectionFor(d)&&hasPending(rec)?'<small class="pending-indicator">PENDÊNCIA</small>':''}</button>`)}
  $('calendarMonth').innerHTML=`<h3>${MONTHS[month]}</h3><div class="calgrid">${cols.join('')}</div>`;}
@@ -1127,7 +1141,7 @@ function applySharedTexts(texts){
  sharedTexts=Object.fromEntries(Object.entries(texts||{}).filter(([k,v])=>typeof v==='string'&&/^(day_(?:2026-12|2027-0[12])-\d{2}|sim_(?:2026-12|2027-0[12])-\d{2}|subject_(pt|mrl|leg|dh|inf|esp|gcm_(?:pt|mrl|leg|dh|inf|esp))|essayNotes)$/.test(k)));
  if(!canView())return;
  if(view==='calendar'){renderMonth();return;}
- if(view==='history'){renderHistory();return;}
+ if(view==='adjust'){renderHistory();return;}
  const fields=view==='day'&&selected?[['planTopic','day_'+selected],['generalTopic','sim_'+selected]]:view==='edital'&&selectedEdital?subjectFields():view==='essay'?[['essayNotes','essayNotes']]:[];
  for(const [id,key] of fields){
    if(CONTENT_ADMIN&&!$(id).classList.contains('hidden')&&($(id).value!==(previous[key]??'')||((key.startsWith('subject_')||key==='essayNotes')&&(previous[key]??'')===(sharedTexts[key]??''))))continue;
@@ -1290,7 +1304,7 @@ window.TRT4GCMCloudBridge = {
     const changed = (a,b) => JSON.stringify(a) !== JSON.stringify(b);
     if(!own()){renderTop();return;}
     if (view === 'calendar') renderMonth();
-    else if (view === 'history') renderHistory();
+    else if (view === 'adjust') renderHistory();
     else if (view === 'day' && selected && changed(previous.days[selected],state.days[selected])) {
       // Preserva rascunhos do usuário ao atualizar o dia vindo de outro dispositivo.
       const draft = {};
@@ -1334,15 +1348,15 @@ function subject(s){const n=norm(s);if(n==='LINGUA PORTUGUESA'||n==='PORTUGUES')
 function groups(raw){let current=null,out=[];for(const line of raw.split('\n')){const k=subject(line);if(k){current={key:k,blocks:0};out.push(current)}else if(current&&/^BLOCO\s+\d+$/i.test(norm(line)))current.blocks++}return out.filter(x=>x.blocks)}
 const allButtons=()=>[...$('calendarMonth').querySelectorAll('button[data-day]:not(:disabled)')];
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-function refreshMission(){const calendar=!$('calendarView').classList.contains('hidden');document.body.classList.toggle('calendar-mode',calendar);$('operationalHeading').textContent=calendar?'CALENDÁRIO DE ESTUDOS':(!$('dayView').classList.contains('hidden')?'ESTUDO E SIMULADOS':!$('editalView').classList.contains('hidden')?'CONTEÚDO PROGRAMÁTICO':!$('planningView').classList.contains('hidden')?'PLANEJAMENTO':!$('historyView').classList.contains('hidden')?'REGISTROS':!$('backupView').classList.contains('hidden')?'BACKUP':'AJUSTES');if(!calendar)return;
-const buttons=allButtons(),t=today(),b=buttons.find(el=>el.dataset.day===t)||buttons.find(el=>el.dataset.day>=t)||buttons[0];const date=b?.dataset.day;const data=bridge.read(),done=Object.entries(data.days||{}).filter(([date,d])=>STUDY_DATES.includes(date)&&d.studied&&d.quizzes?.length).length;
-$('missionCount').textContent=done+' / '+STUDY_DATES.length+' dias com estudo e simulado';$('missionProgress').style.width=Math.min(100,done/STUDY_DATES.length*100)+'%';$('missionRows').replaceChildren();
+function refreshMission(){const calendar=!$('calendarView').classList.contains('hidden');document.body.classList.toggle('calendar-mode',calendar);$('operationalHeading').textContent=calendar?'CALENDÁRIO DE ESTUDOS':(!$('dayView').classList.contains('hidden')?'ESTUDO E SIMULADOS':!$('editalView').classList.contains('hidden')?'CONTEÚDO PROGRAMÁTICO':!$('planningView').classList.contains('hidden')?'PLANEJAMENTO':'AJUSTES');if(!calendar)return;
+const buttons=allButtons(),t=today(),b=buttons.find(el=>el.dataset.day===t)||buttons.find(el=>el.dataset.day>=t)||buttons[0];const date=b?.dataset.day;
+$('missionRows').replaceChildren();
 if(!date){$('missionDate').textContent='SEM ATIVIDADES';$('missionSub').textContent='Selecione outro mês.';$('missionOpen').disabled=true;return;}
-const raw=b.classList.contains('study')||b.classList.contains('reserve')||(b.classList.contains('final')&&date.startsWith('2027-02'))?texts['day_'+date]||'':'',isStudy=b.classList.contains('study'),isReserve=b.classList.contains('reserve'),isGeneral=b.classList.contains('general'),isFinal=b.classList.contains('final');$('missionKicker').textContent=date===t?'ATIVIDADE DE HOJE':'PRÓXIMA ATIVIDADE NO MÊS';$('missionDate').textContent=new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long'}).toUpperCase();$('missionSub').textContent=isReserve?'Reserva estratégica — 6h disponíveis + simulado diário':isStudy?(date.startsWith('2027-02')?'4h30 planejadas + simulado diário':'6h planejadas + simulado diário e correção'):isGeneral?'Simulado geral cumulativo':isFinal?(date.startsWith('2027-01')?'Pré-prova — somente simulado':'Preparação pré-prova'):date==='2027-01-31'?'Dia de prova — APROVAÇÃO':'Dia de prova';
+const raw=b.classList.contains('study')||b.classList.contains('reserve')||(b.classList.contains('final')&&date.startsWith('2027-02'))?texts['day_'+date]||'':'',isStudy=b.classList.contains('study'),isReserve=b.classList.contains('reserve'),isGeneral=b.classList.contains('general'),isFinal=b.classList.contains('final');$('missionKicker').textContent=date===t?'ATIVIDADE DE HOJE':'';$('missionDate').textContent=new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long'}).toUpperCase();$('missionSub').textContent=isReserve?'Reserva estratégica — 6h disponíveis + simulado diário':isStudy?(date.startsWith('2027-02')?'4h30 planejadas + simulado diário':''):isGeneral?'Simulado geral cumulativo':isFinal?(date.startsWith('2027-01')?'Pré-prova — somente simulado':'Preparação pré-prova'):date==='2027-01-31'?'Dia de prova — APROVAÇÃO':'Dia de prova';
 const items=groups(raw),list=$('missionRows');if(items.length){for(const item of items){const row=document.createElement('div');row.className='mission-row';const stripe=document.createElement('i');stripe.style.background=colors[item.key];const label=document.createElement('span');label.textContent=labels[item.key];const count=document.createElement('b');count.textContent=item.blocks+' '+(item.blocks===1?'bloco':'blocos');row.append(stripe,label,count);list.append(row)}}else{const msg=document.createElement('div');msg.className='mission-row';msg.textContent=isReserve?'Recuperação de pendências e revisão dirigida. Sem novos conteúdos obrigatórios.':texts['sim_'+date]?'Conteúdo do simulado disponível.':raw?'Conteúdo disponível na página do dia.':Object.keys(texts).length?'Nenhum texto cadastrado para esta atividade.':'Entre com Google para visualizar o planejamento.';list.append(msg)}
 $('missionOpen').disabled=false;$('missionOpen').onclick=()=>{const el=allButtons().find(x=>x.dataset.day===date);if(el){el.click();window.scrollTo({top:0,behavior:'auto'})}};
 }
-new MutationObserver(refreshMission).observe($('calendarMonth'),{childList:true});for(const id of ['calendarView','dayView','editalView','planningView','historyView','backupView','adjustView'])new MutationObserver(refreshMission).observe($(id),{attributes:true,attributeFilter:['class']});window.addEventListener('trt4gcm:changed',refreshMission);refreshMission();
+new MutationObserver(refreshMission).observe($('calendarMonth'),{childList:true});for(const id of ['calendarView','dayView','editalView','planningView','adjustView'])new MutationObserver(refreshMission).observe($(id),{attributes:true,attributeFilter:['class']});window.addEventListener('trt4gcm:changed',refreshMission);refreshMission();
 
 })();</script><script type="module">
 
