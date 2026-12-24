@@ -630,6 +630,64 @@ body .main > #dayView:has(#studySection:not(.hidden)) {background:#383838;color:
 #dayView:has(#studySection:not(.hidden)) .pending-status {color:#ffce8d;}
 #dayView:has(#studySection:not(.hidden)) .pending-status.resolved {color:#92e1ac;}
 </style>
+
+<style id="v15-uniforme-grafite">
+/* V15 — grafite uniforme nas páginas internas; alterações exclusivamente visuais. */
+body .main > :is(#dayView,#editalView,#planningView,#adjustView,#essayView) {
+  background:#383838;color:#eeeeee;--muted:#c0c0c0;--line:#636363;--darkline:#898989;
+}
+.main > :is(#dayView,#editalView,#planningView,#adjustView,#essayView) :is(.panelhead,.edital-top) {
+  background:transparent;color:#eeeeee;border-bottom:1px solid #636363;
+}
+.main > :is(#dayView,#editalView,#planningView,#adjustView,#essayView) :is(.panelhead h2,.edital-top h2,.detailhead h2,.block h3,.field label,.edital-content-title) {color:#f4f4f4;}
+.main > :is(#dayView,#adjustView,#essayView) .block,
+#planningView .plan-section,
+#editalView #editalEditor .subject-contest {
+  background:transparent;border:0;box-shadow:none;
+}
+/* Mantém a separação por espaçamento, sem molduras duplicadas. */
+#planningView .plan-section {padding:6px 10px;}
+#adjustView .content > .block,#essayView .content > .block {padding-inline:0;}
+#adjustView .archive-details > .content {padding:12px 0;}
+.main > :is(#dayView,#adjustView,#essayView) :is(.field input,.field textarea,.field select,.quizrow input,.adjust-row input) {
+  background:#313131;color:#f2f2f2;border-color:#6f6f6f;color-scheme:dark;
+}
+.main > :is(#dayView,#adjustView,#essayView) :is(input,textarea)::placeholder {color:#c0c0c0;}
+.main > :is(#dayView,#editalView,#planningView,#adjustView,#essayView) :is(.hint,.emptymsg,.pastitem small,.adjust-name small,.adjustlog small,.plan-note,.plan-meta,.plan-legend,.edital-ref,.edital-info) {color:#c0c0c0;}
+.main > :is(#dayView,#editalView,#planningView,#adjustView,#essayView) .feedback {color:#a6d6ff;}
+#editalView #editalEditor .subject-contest h3,#editalView .edital-verbatim,#editalView .edital-items {color:#eeeeee;}
+#editalView .edital-items li::marker {color:#e8bd36;}
+/* Fundos claros e texto escuro dos conteúdos preservados, inclusive Redação. */
+#editalView #editalEditor :is(.pdf-content-preview,textarea)[data-subject-surface],
+#essayView :is(#essayNotes,#essayNotesPdfPreview) {color:#000;border-color:#707070;}
+#editalView #editalEditor .pdf-content-preview,#essayView #essayNotesPdfPreview {border:0;box-shadow:none;}
+#essayView :is(#essayNotes,#essayNotesPdfPreview) {background:#fff;color:#000;color-scheme:light;}
+#editalView #editalEditor .pdf-content-preview a,#essayView #essayNotesPdfPreview a {color:#ff0000;font-weight:750;}
+/* Simulados gerais seguem a mesma superfície dos diários, sem perder tarjas e fundos. */
+#dayView #generalTopicPdfPreview {background:transparent;color:#eeeeee;border:0;box-shadow:none;padding:0;}
+#dayView #generalTopicPdfPreview .materia-secao {color:#000;}
+#dayView #generalTopicPdfPreview a {color:#ff8c8c;font-weight:750;}
+#dayView #generalTopicPdfPreview .materia-secao a,#dayView #generalTopicPdfPreview .simulado-diario-box a {color:#ff0000;}
+#dayView #generalTopicPdfPreview .simulado-diario-box {display:block;min-width:0;background:#fff;color:#000;border:0;border-radius:6px;padding:8px 11px;margin:0 0 10px;overflow-wrap:anywhere;}
+#dayView .quizhead,#adjustView .adjust-header {color:#dedede;border-color:#767676;}
+#dayView .quizrow,#adjustView :is(.adjust-row,.adjustlog),#dayView .pastitem {border-color:#626262;}
+#dayView .quizrow:nth-child(odd) {background:#494949;}
+#dayView .quizsummary,#essayView .scorebox {background:transparent;color:#eeeeee;border:0;box-shadow:none;}
+#dayView .quizsummary strong,#essayView .scorebox b {color:#f4f4f4;}
+#dayView .note-format-preview {background:#313131;color:#eeeeee;border-color:#6f6f6f;}
+#dayView .note-format-preview a {color:#ff8c8c;}
+#dayView .pending-status {color:#ffce8d;}
+#dayView .pending-status.resolved {color:#92e1ac;}
+#planningView .plan-kpi {background:transparent;border:0;box-shadow:none;}
+#planningView .plan-kpi strong {color:#f4f4f4;}
+#planningView .plan-track {background:#626262;}
+#planningView .plan-fact,#planningView .plan-performance :is(th,td),#adjustView .history :is(th,td) {border-color:#686868;}
+#planningView .plan-performance th {color:#dedede;}
+#adjustView .history th {background:#494949;color:#eeeeee;}
+#adjustView .history tbody tr:hover {background:#494949;}
+#adjustView .divider {background:#636363;height:1px;}
+/* A página inicial, calendário, menu e indicadores mantêm a identidade V14. */
+</style>
 </head>
 <body data-active-profile="andre">
 <div aria-label="Banner motivacional do projeto" class="site-hero">
