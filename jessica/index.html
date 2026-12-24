@@ -602,7 +602,35 @@ body.calendar-mode #dashboardSide>.statsbar,body.calendar-mode #dashboardSide>#m
 #adjustView .archive-details summary{font-size:13px;font-weight:750;cursor:pointer;padding:5px 0}
 #adjustView .archive-details .tablewrap{max-width:100%;overflow-x:auto}
 @media(max-width:850px){#dashboardSide .local-panel #sharedRetry{width:36px;min-width:36px;min-height:36px}}
-</style></head>
+</style>
+<style id="v14-daily-graphite">
+/* V14: somente o estudo diário; mantém os fundos claros originais das disciplinas. */
+body .main > #dayView:has(#studySection:not(.hidden)) {background:#383838;color:#eeeeee;--muted:#c0c0c0;--line:#636363;--darkline:#898989;}
+#dayView:has(#studySection:not(.hidden)) .detailhead h2 {color:#f4f4f4;}
+#dayView #planTopicPdfPreview {background:transparent;color:#eeeeee;border:0;box-shadow:none;padding:0;}
+#dayView #planTopicPdfPreview .materia-secao {color:#000;}
+#dayView #planTopicPdfPreview .simulado-diario-box {display:block;min-width:0;box-sizing:border-box;background:#fff;color:#000;border:0;border-radius:6px;padding:8px 11px;margin:0 0 10px;overflow-wrap:anywhere;}
+#dayView #planTopicPdfPreview .simulado-diario-box strong {font-weight:750;}
+#dayView #planTopicPdfPreview a {color:#ff0000;font-weight:750;}
+#dayView #planTopicPdfPreview a:hover {color:#c00000;}
+#dayView #planTopicPdfPreview a:focus-visible {outline-color:#ff0000;}
+#dayView:has(#studySection:not(.hidden)) :is(#quizSection,#pendingSection) {background:transparent;border:0;box-shadow:none;}
+#dayView:has(#studySection:not(.hidden)) :is(.field label,.block h3) {color:#eeeeee;}
+#dayView:has(#studySection:not(.hidden)) :is(.field input,.field textarea,.field select,.quizrow input) {background:#313131;color:#f2f2f2;border-color:#6f6f6f;color-scheme:dark;}
+#dayView:has(#studySection:not(.hidden)) :is(input,textarea)::placeholder {color:#c0c0c0;}
+#dayView:has(#studySection:not(.hidden)) .quizhead {color:#cecece;border-color:#767676;}
+#dayView:has(#studySection:not(.hidden)) .quizrow {border-color:#626262;}
+#dayView:has(#studySection:not(.hidden)) .quizrow:nth-child(odd) {background:#494949;}
+#dayView:has(#studySection:not(.hidden)) .quizsummary {background:#343434;color:#dfdfdf;border-color:#6f6f6f;}
+#dayView:has(#studySection:not(.hidden)) .quizsummary strong {color:#f4f4f4;}
+#dayView:has(#studySection:not(.hidden)) :is(.hint,.emptymsg,.pastitem small) {color:#c0c0c0;}
+#dayView:has(#studySection:not(.hidden)) .feedback {color:#a6d6ff;}
+#dayView:has(#studySection:not(.hidden)) :is(.pastitem,.divider) {border-color:#6f6f6f;}
+#dayView:has(#studySection:not(.hidden)) .note-format-preview {background:#313131;color:#eeeeee;border-color:#6f6f6f;}
+#dayView:has(#studySection:not(.hidden)) .pending-status {color:#ffce8d;}
+#dayView:has(#studySection:not(.hidden)) .pending-status.resolved {color:#92e1ac;}
+</style>
+</head>
 <body data-active-profile="jessica">
 <div aria-label="Banner motivacional do projeto" class="site-hero">
 <div class="site-hero-inner">
@@ -1102,7 +1130,13 @@ function initMaterialEditors(){
    const neutral=groupSubjects&&!heading&&(/^(?:RESERVA DE SEGURANÇA|RESERVA ESTRATÉGICA|REVISÃO DIRIGIDA)$/iu.test(plain)||/^(?:➜\s*)?SIMULADO (?:DIÁRIO|GERAL)\s*:/iu.test(plain));
    if(groupSubjects&&heading){
     parent=document.createElement('section');parent.className='materia-secao';parent.dataset.materia=heading.id;root.appendChild(parent);
-   }else if(neutral){parent=root;activeMateria=null;}
+   }else if(neutral){
+    parent=root;activeMateria=null;
+    // V14: agrupa visualmente o simulado diário, sem modificar o texto ou links salvos.
+    if(root.id==='planTopicPdfPreview'&&/^(?:➜\s*)?SIMULADO DIÁRIO\s*:/iu.test(plain)){
+     parent=document.createElement('section');parent.className='simulado-diario-box';root.appendChild(parent);
+    }
+   }
    if(i&&!heading&&!previousHeading&&!neutral)parent.appendChild(document.createTextNode('\n'));
    if(heading){
     activeMateria=heading.id;
